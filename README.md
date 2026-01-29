@@ -106,10 +106,12 @@ if (distance < 650) { ... }
 ### Limitations
 
 * **Hardcoded Values**: 핀 번호와 임계값이 코드에 하드코딩되어 있습니다.
+* **Mechanical Noise & Continuous Execution**: 하드웨어 특성상 모터 구동 소음이 발생하며, 감지 범위 내에 객체가 계속 머물 경우 인사를 무한 반복하는 문제가 있습니다. 이는 하드웨어 피로도를 높이고 사용자에게 소음으로 인한 불편을 줄 수 있습니다.
 
 ### Roadmap
 
 * `millis()` 함수를 활용한 Non-blocking 구조로 리팩토링
+* **Greeting Throttling Logic**: 동일 객체에 대해 최대 2회까지만 인사하고, 대상이 사라진 뒤 5초가 경과하기 전까지 재구동을 제한하는 제어 로직을 추가하여 소음 및 전력 소모를 최소화할 예정입니다.
   
 ## 7. Release Notes
 
